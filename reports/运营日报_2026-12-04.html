@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-03 充电站运营日报 | 电士多</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.5;padding:24px}
+.container{max-width:860px;margin:0 auto}
+.header{background:linear-gradient(135deg,#1a56db 0%,#3b82f6 100%);color:#fff;padding:24px 28px;border-radius:12px;margin-bottom:20px}
+.header .date{font-size:14px;opacity:.85;margin-bottom:4px}
+.header h1{font-size:22px;font-weight:700}
+.header .sub{font-size:13px;opacity:.75;margin-top:2px}
+.overview{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.overview-card{flex:1;min-width:180px;background:#fff;border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.overview-card .label{font-size:12px;color:#888;margin-bottom:6px}
+.overview-card .value{font-size:22px;font-weight:700;color:#1a56db}
+.overview-card .detail{font-size:12px;color:#666;margin-top:4px}
+.up{color:#d92d20}
+.down{color:#137333}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;margin-right:4px}
+.tag.blue{background:#e8f0fe;color:#1a56db}
+.tag.orange{background:#fff4e5;color:#c76b11}
+.tag.green{background:#e6f4ea;color:#137333}
+.tag.red{background:#fde8e8;color:#d92d20}
+.section{margin-bottom:20px}
+.section-title{font-size:15px;font-weight:700;padding:12px 16px;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:6px}
+.section-title.rise{background:#fef2e8;color:#c76b11}
+.section-title.fall{background:#fef0ef;color:#d92d20}
+.section-title.fleet{background:#f0f4ff;color:#4a6cf7}
+.table-wrap{background:#fff;border-radius:0 0 8px 8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:11px;color:#888;font-weight:500;text-align:left;padding:10px 12px;background:#fafafa;border-bottom:1px solid #eee}
+tbody td{font-size:13px;padding:8px 12px;border-bottom:1px solid #f5f5f5}
+tbody tr:last-child td{border-bottom:none}
+td.station{font-weight:500;color:#333}
+td.pct-up{color:#d92d20;font-weight:600}
+td.pct-down{color:#137333;font-weight:600}
+td.kw{font-family:"SF Mono",Consolas,monospace;text-align:right}
+td.src{font-size:11px;color:#888}
+.badge{display:inline-block;background:#fde8e8;color:#d92d20;font-size:10px;padding:1px 6px;border-radius:3px;margin-left:4px;font-weight:600}
+.alert-box{background:#fff;border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:20px}
+.alert-box .title{font-size:14px;font-weight:700;color:#d92d20;margin-bottom:8px}
+.alert-item{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px}
+.alert-dot{width:8px;height:8px;background:#d92d20;border-radius:50%;flex-shrink:0}
+.alert-item .name{font-weight:500}
+.alert-item .change{color:#888;font-size:12px}
+.fleet-card{display:flex;align-items:flex-start;gap:12px;padding:10px 16px;border-bottom:1px solid #f0f0f0}
+.fleet-card:last-child{border-bottom:none}
+.fleet-arrow{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;font-weight:700}
+.fleet-arrow.rise{background:#fef2e8;color:#d92d20}
+.fleet-arrow.fall{background:#fef0ef;color:#137333}
+.fleet-body{flex:1}
+.fleet-body .company{font-weight:600;font-size:14px}
+.fleet-body .summary{font-size:13px;margin-top:2px}
+.fleet-body .detail{font-size:11px;color:#999;margin-top:4px}
+.station-tag{display:inline-block;background:#f5f5f5;padding:1px 6px;border-radius:3px;font-size:10px;color:#666;margin-right:4px;margin-top:2px}
+.footer{text-align:center;color:#aaa;font-size:12px;padding:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><div class="date">2026-12-03</div><h1>充电站运营日报</h1><div class="sub">电士多</div></div>
+<div class="overview">
+<div class="overview-card"><div class="label">总充电量</div><div class="value">90,865<span style="font-size:14px;font-weight:400"> 度</span></div>
+<div class="detail"><span class="up">▲ +8,193 度 (+10%)</span></div>
+</div>
+<div class="overview-card"><div class="label">谷电 / 平电 / 峰电</div><div class="value">60% / 34% / 6%</div>
+<div class="detail" style="margin-top:6px"><span class="tag blue">谷 54,312度</span><span class="tag orange">平 30,912度</span><span class="tag red">峰 5,641度</span></div></div>
+<div class="overview-card"><div class="label">小桔 / 清源 / 其他</div><div class="value">67% / 23% / 10%</div>
+<div class="detail" style="margin-top:6px"><span class="tag blue">小桔 61,210度</span><span class="tag green">清源 20,902度</span><span class="tag orange">其他 8,754度</span></div></div>
+</div>
+<div class="section"><div class="section-title rise">🔺 场站上涨（>5%）</div><div class="table-wrap"><table>
+<thead><tr><th>场站</th><th>7日均(度)</th><th>涨跌</th><th>今日(度)</th><th>昨日(度)</th><th>变化(度)</th><th>渠道贡献</th></tr></thead><tbody>
+<tr><td class="station">花都汽车城超充站 <span class="badge">!</span></td><td class="kw">2,195</td><td class="pct-up">+38%</td><td class="kw">2,409</td><td class="kw">1,747</td><td class="kw up">+661</td><td class="src">小桔+33%  其他+5%</td></tr>
+<tr><td class="station">金诺科技园充电站（有大车车位） <span class="badge">!</span></td><td class="kw">5,420</td><td class="pct-up">+37%</td><td class="kw">7,942</td><td class="kw">5,798</td><td class="kw up">+2,144</td><td class="src">小桔-1%  清源+39%  其他-1%</td></tr>
+<tr><td class="station">青年创业科技园超充站 <span class="badge">!</span></td><td class="kw">2,102</td><td class="pct-up">+35%</td><td class="kw">2,307</td><td class="kw">1,710</td><td class="kw up">+597</td><td class="src">小桔+32%  其他+3%</td></tr>
+<tr><td class="station">金诺科技园重卡超充站 <span class="badge">!</span></td><td class="kw">5,656</td><td class="pct-up">+32%</td><td class="kw">6,162</td><td class="kw">4,659</td><td class="kw up">+1,503</td><td class="src">小桔+4%  清源+26%  其他+2%</td></tr>
+<tr><td class="station">科学城发展大厦超充站 <span class="badge">!</span></td><td class="kw">3,120</td><td class="pct-up">+30%</td><td class="kw">3,382</td><td class="kw">2,597</td><td class="kw up">+785</td><td class="src">小桔+24%  清源+1%  其他+5%</td></tr>
+<tr><td class="station">正果寺超充站 <span class="badge">!</span></td><td class="kw">2,324</td><td class="pct-up">+27%</td><td class="kw">2,434</td><td class="kw">1,911</td><td class="kw up">+524</td><td class="src">小桔+20%  其他+8%</td></tr>
+<tr><td class="station">开创大道超充站（44枪） <span class="badge">!</span></td><td class="kw">4,124</td><td class="pct-up">+22%</td><td class="kw">3,967</td><td class="kw">3,252</td><td class="kw up">+715</td><td class="src">小桔+15%  清源+5%  其他+2%</td></tr>
+<tr><td class="station">萝岗香雪超充站</td><td class="kw">3,753</td><td class="pct-up">+17%</td><td class="kw">3,631</td><td class="kw">3,111</td><td class="kw up">+520</td><td class="src">小桔+20%  其他-3%</td></tr>
+<tr><td class="station">番禺市莲路永旺超充站（56枪）</td><td class="kw">7,824</td><td class="pct-up">+11%</td><td class="kw">7,868</td><td class="kw">7,079</td><td class="kw up">+789</td><td class="src">小桔+14%  其他-3%</td></tr>
+<tr><td class="station">南大干线化龙超充站（有大车车位）</td><td class="kw">12,387</td><td class="pct-up">+6%</td><td class="kw">13,302</td><td class="kw">12,497</td><td class="kw up">+805</td><td class="src">小桔+3%  清源-2%  其他+6%</td></tr>
+<tr><td class="station">汇霖科技园充电站（有大车车位）</td><td class="kw">4,722</td><td class="pct-up">+6%</td><td class="kw">5,438</td><td class="kw">5,141</td><td class="kw up">+296</td><td class="src">小桔+15%  清源-7%  其他-2%</td></tr>
+</tbody></table></div></div>
+<div class="section"><div class="section-title fall">🔻 场站下跌（>5%）</div><div class="table-wrap"><table>
+<thead><tr><th>场站</th><th>7日均(度)</th><th>涨跌</th><th>今日(度)</th><th>昨日(度)</th><th>变化(度)</th><th>渠道贡献</th></tr></thead><tbody>
+<tr><td class="station">长平地铁超充站（有17米重卡车位） <span class="badge">!</span></td><td class="kw">1,041</td><td class="pct-down">-35%</td><td class="kw">680</td><td class="kw">1,051</td><td class="kw down">-370</td><td class="src">小桔-30%  清源-2%  其他-3%</td></tr>
+<tr><td class="station">兴圃大道超充站</td><td class="kw">1,434</td><td class="pct-down">-13%</td><td class="kw">1,241</td><td class="kw">1,419</td><td class="kw down">-178</td><td class="src">小桔-14%  其他+1%</td></tr>
+<tr><td class="station">美潮汇超充站</td><td class="kw">2,789</td><td class="pct-down">-10%</td><td class="kw">2,703</td><td class="kw">2,997</td><td class="kw down">-294</td><td class="src">小桔-9%  其他-1%</td></tr>
+<tr><td class="station">联丰科技园重卡超充站</td><td class="kw">1,899</td><td class="pct-down">-8%</td><td class="kw">2,045</td><td class="kw">2,229</td><td class="kw down">-184</td><td class="src">小桔+9%  清源-9%  其他-8%</td></tr>
+</tbody></table></div></div>
+<div class="alert-box"><div class="title">⚠️ 异常提醒（波动 >20%）</div>
+<div class="alert-item"><span class="alert-dot"></span><span class="change">电士多-金诺科技园充电站（有大车车位） 充电量环比+2,144 (+37%)</span></div>
+<div class="alert-item"><span class="alert-dot"></span><span class="change">电士多-金诺科技园重卡超充站 充电量环比+1,503 (+32%)</span></div>
+<div class="alert-item"><span class="alert-dot"></span><span class="change">电士多-开创大道超充站（44枪） 充电量环比+715 (+22%)</span></div>
+<div class="alert-item"><span class="alert-dot"></span><span class="change">电士多-科学城发展大厦超充站 充电量环比+785 (+30%)</span></div>
+<div class="alert-item"><span class="alert-dot"></span><span class="change">电士多-正果寺超充站 充电量环比+524 (+27%)</span></div>
+<div class="alert-item"><span class="alert-dot"></span><span class="change">电士多-花都汽车城超充站 充电量环比+661 (+38%)</span></div>
+<div class="alert-item"><span class="alert-dot"></span><span class="change">电士多-青年创业科技园超充站 充电量环比+597 (+35%)</span></div>
+<div class="alert-item"><span class="alert-dot"></span><span class="change">电士多-长平地铁超充站（有17米重卡车位） 充电量环比-370 (-35%)</span></div>
+</div>
+<div class="alert-box" style="border-left:3px solid #c62828;margin-bottom:20px">
+<div class="title" style="color:#c62828">📋 下跌深度分析（跌幅 >20%）</div>
+<div class="alert-item" style="align-items:flex-start;padding:5px 0">
+<span class="alert-dot" style="background:#c62828"></span>
+<div><span class="change" style="color:#c62828;font-weight:600">▼35%</span> <span class="name">长平地铁超充站（有17米重卡车位）</span><br><span style="font-size:12px;color:#666;line-height:1.5">订单47→35(-12笔) | 均单22→19(-3度) | 清源车1→0(-1台) | 清源均单22→0度 | 谷时▼296度(最重)</span></div>
+</div>
+</div>
+<div class="section"><div class="section-title fleet">🚛 车队异常波动（按公司合计）</div><div class="table-wrap">
+<div class="fleet-card"><div class="fleet-arrow rise">▲</div><div class="fleet-body">
+<div class="company">广州恒创汽车服务有限公司</div>
+<div class="summary"><span style="color:#137333">+88%</span> · <b>5,570</b> 度 (昨 2,966) · <span style="color:#d92d20">+2,603</span> · 7日均 2,465 度</div>
+<div class="detail"><span class="station-tag">电士多-金诺科技园充电站（有大车车位） +2,603度</span></div>
+</div></div>
+<div class="fleet-card"><div class="fleet-arrow rise">▲</div><div class="fleet-body">
+<div class="company">广州长鸿物流有限公司</div>
+<div class="summary"><span style="color:#137333">+13%</span> · <b>5,111</b> 度 (昨 4,511) · <span style="color:#d92d20">+600</span> · 7日均 5,626 度</div>
+<div class="detail"><span class="station-tag">电士多-金诺科技园充电站（有大车车位） -226度</span><span class="station-tag">电士多-金诺科技园重卡超充站 +826度</span></div>
+</div></div>
+<div class="fleet-card"><div class="fleet-arrow rise">▲</div><div class="fleet-body">
+<div class="company">广州市任邦物流服务有限公司</div>
+<div class="summary"><span style="color:#137333">+21%</span> · <b>2,631</b> 度 (昨 2,176) · <span style="color:#d92d20">+455</span> · 7日均 1,645 度</div>
+<div class="detail"><span class="station-tag">电士多-南大干线化龙超充站（有大车车位） +455度</span></div>
+</div></div>
+<div class="fleet-card"><div class="fleet-arrow fall">▼</div><div class="fleet-body">
+<div class="company">广州运鲜物流有限公司-斑马车队（南大）</div>
+<div class="summary"><span style="color:#d92d20">-25%</span> · <b>2,172</b> 度 (昨 2,907) · <span style="color:#137333">-736</span> · 7日均 2,886 度</div>
+<div class="detail"><span class="station-tag">电士多-南大干线化龙超充站（有大车车位） -736度</span></div>
+</div></div>
+<div class="fleet-card"><div class="fleet-arrow rise">▲</div><div class="fleet-body">
+<div class="company">广州小马智行科技有限公司（百事高超充站）</div>
+<div class="summary"><span style="color:#137333">+18%</span> · <b>1,641</b> 度 (昨 1,392) · <span style="color:#d92d20">+249</span> · 7日均 1,480 度</div>
+<div class="detail"><span class="station-tag">电士多-百事高超充站 +249度</span></div>
+</div></div>
+<div class="fleet-card"><div class="fleet-arrow rise">▲</div><div class="fleet-body">
+<div class="company">广州市增濠物流有限公司（金诺科技园）</div>
+<div class="summary"><span style="color:#137333">+166%</span> · <b>438</b> 度 (昨 165) · <span style="color:#d92d20">+273</span> · 7日均 377 度</div>
+<div class="detail"><span class="station-tag">电士多-金诺科技园充电站（有大车车位） -129度</span><span class="station-tag">电士多-金诺科技园重卡超充站 +402度</span></div>
+</div></div>
+<div class="fleet-card"><div class="fleet-arrow fall">▼</div><div class="fleet-body">
+<div class="company">易和通（汇霖、金诺充电站）</div>
+<div class="summary"><span style="color:#d92d20">-56%</span> · <b>207</b> 度 (昨 472) · <span style="color:#137333">-265</span> · 7日均 403 度</div>
+<div class="detail"><span class="station-tag">电士多-汇霖科技园充电站（有大车车位） -265度</span></div>
+</div></div>
+</div></div>
+<div class="footer">电士多 · 充电站运营日报 · 2026-12-03</div>
+</div></body></html>
