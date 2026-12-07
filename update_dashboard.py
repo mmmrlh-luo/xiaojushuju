@@ -80,7 +80,9 @@ def scan_reports_dir(directory):
     """
     reports = {}
     daily_pattern = re.compile(r'运营日报_(\d{4}-\d{2}-\d{2})\.html$')
-    monthly_pattern = re.compile(r'运营月报_(\d{4}-\d{2})\.html$')
+    # 月报：文件名含"月报"，提取 4位年 + 1-2位月，兼容多种命名
+    #   如 运营月报_2026-11.html / 小桔运营月报-2026年11月.html
+    ym_pattern = re.compile(r'(\d{4})[年\-_/](\d{1,2})')
 
     if not directory.exists():
         return reports
@@ -93,11 +95,16 @@ def scan_reports_dir(directory):
             d = m.group(1)
             reports['d:' + d] = ('daily', d, d, f.name)
             continue
-        m = monthly_pattern.match(f.name)
-        if m:
-            ym = m.group(1)
-            label = str(int(ym[5:7])) + '月'
-            reports['m:' + ym] = ('monthly', ym, label, f.name)
+        # 月报识别
+        if '月报' in f.name:
+            m = ym_pattern.search(f.name)
+            if m:
+                y = int(m.group(1))
+                mm = int(m.group(2))
+                if 1 <= mm <= 12:
+                    ym = '{:04d}-{:02d}'.format(y, mm)
+                    label = '{}月'.format(mm)
+                    reports['m:' + ym] = ('monthly', ym, label, f.name)
 
     return reports
 
