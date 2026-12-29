@@ -36,8 +36,12 @@ REPORTS_DIR = DASHBOARD_DIR / "reports"
 DATA_JSON = DASHBOARD_DIR / "data.json"
 
 # 日报产出目录（默认）
-DEFAULT_SOURCE = Path("C:/Users/TXair/WorkBuddy/2026-06-16-22-56-28/daily_report_system/outputs")
-# 月报产出目录（默认）
+# Windows 旧路径保留；Mac 迁移后（2026-12-29 固化）自动指向电士多日报包 outputs/
+if sys.platform == 'win32':
+    DEFAULT_SOURCE = Path("C:/Users/TXair/WorkBuddy/2026-06-16-22-56-28/daily_report_system/outputs")
+else:
+    DEFAULT_SOURCE = Path(__file__).resolve().parents[1] / "02_dianshiduo_report_Mac" / "outputs"
+# 月报产出目录（默认，Mac 上不存在时扫描自动跳过）
 DEFAULT_MONTHLY_SOURCE = Path("D:/workbuddy/小桔周报/outputs/monthly")
 
 WEEKDAY_MAP = ['一', '二', '三', '四', '五', '六', '日']
