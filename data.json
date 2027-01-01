@@ -1,6 +1,13 @@
 {
   "reports": [
     {
+      "date": "2027-01-01",
+      "file": "运营日报_2027-01-01.html",
+      "type": "daily",
+      "weekday": "五",
+      "sort_date": "2027-01-01"
+    },
+    {
       "date": "2026-12-31",
       "file": "运营日报_2026-12-31.html",
       "type": "daily",
@@ -1359,8 +1366,8 @@
       "sort_date": "2026-06-20"
     }
   ],
-  "last_updated": "2026-12-31 08:58:55",
-  "total": 194,
-  "daily_count": 193,
+  "last_updated": "2027-01-01 09:08:41",
+  "total": 195,
+  "daily_count": 194,
   "monthly_count": 1
 }
